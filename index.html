@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A1A1A">
+<title>Musa B&B — Guida dell'Ospite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Musa B&B palette — black & white minimal con accenti verde foglia */
+  --noir:#1A1A1A;
+  --noir-deep:#0A0A0A;
+  --charcoal:#2C2C2C;
+  --graphite:#3D3D3D;
+  --leaf:#4A6741;
+  --leaf-deep:#2F4427;
+  --leaf-soft:#7A9670;
+  --sand:#E8E4DC;
+  --bone:#F5F2EA;
+  --paper:#FAF8F2;
+  --ivory:#FFFEF9;
+  --gold-warm:#B89968;
+  --gold-soft:#D4B988;
+  --ink:#1A1A1A;
+  --ink-soft:#3A3A3A;
+  --ink-muted:#7A7A7A;
+  --border:#DDD8CC;
+  --border-soft:#EAE5D8;
+  --shadow:rgba(26,26,26,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope', -apple-system, sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+  line-height:1.65;
+  font-weight:400;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(74,103,65,0.025) 0%, transparent 45%),
+    radial-gradient(circle at 75% 80%, rgba(184,153,104,0.02) 0%, transparent 45%);
+  mix-blend-mode:multiply;
+}
+
+.lang-menu{
+  position:fixed;
+  top:18px;
+  right:18px;
+  z-index:1000;
+  display:flex;
+  background:var(--ivory);
+  border:1px solid var(--border);
+  border-radius:100px;
+  padding:3px;
+  box-shadow:0 6px 24px var(--shadow);
+}
+.lang-btn{
+  background:none;
+  border:none;
+  padding:7px 14px;
+  font-family:'Manrope', sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  color:var(--ink-muted);
+  cursor:pointer;
+  transition:all 0.3s ease;
+  border-radius:100px;
+}
+.lang-btn.active{
+  background:var(--noir);
+  color:var(--ivory);
+}
+
+.scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  width:0%;
+  height:2px;
+  background:linear-gradient(90deg, var(--noir), var(--gold-warm), var(--noir));
+  z-index:9999;
+}
+
+.hero{
+  position:relative;
+  min-height:640px;
+  max-height:900px;
+  height:100vh;
+  background:
+    linear-gradient(180deg, rgba(26,26,26,0.92) 0%, rgba(10,10,10,0.95) 100%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><defs><pattern id="l" patternUnits="userSpaceOnUse" width="80" height="80"><path d="M40 10 Q50 30 40 50 Q30 30 40 10 Z" fill="rgba(245,242,234,0.04)"/><path d="M20 40 Q40 30 60 40" stroke="rgba(245,242,234,0.05)" stroke-width="1" fill="none"/></pattern></defs><rect width="80" height="80" fill="url(%23l)"/></svg>');
+  color:var(--ivory);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:90px 28px 60px;
+  overflow:hidden;
+  text-align:center;
+}
+
+.hero-masthead{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  padding:18px 30px 14px;
+  border-bottom:1px solid rgba(245,242,234,0.2);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:2.5px;
+  color:rgba(245,242,234,0.7);
+  text-transform:uppercase;
+  font-weight:500;
+}
+.hero-masthead-left{display:flex; gap:14px}
+
+.hero-content{
+  position:relative;
+  z-index:5;
+  max-width:560px;
+  width:100%;
+  animation:heroFadeIn 1.2s ease both;
+}
+@keyframes heroFadeIn{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+.hero-issue{
+  font-family:'Manrope', sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:5px;
+  color:rgba(245,242,234,0.75);
+  margin-bottom:28px;
+  text-transform:uppercase;
+}
+.hero-issue::before{
+  content:'~';
+  margin-right:14px;
+  color:var(--gold-soft);
+  font-weight:600;
+}
+.hero-issue::after{
+  content:'~';
+  margin-left:14px;
+  color:var(--gold-soft);
+  font-weight:600;
+}
+
+.hero-greet{
+  font-family:'Dancing Script', cursive;
+  font-size:24px;
+  color:var(--gold-soft);
+  display:block;
+  margin-bottom:8px;
+  font-weight:600;
+}
+.hero-logo{
+  width:120px;
+  height:120px;
+  margin:0 auto 24px;
+  display:block;
+  border-radius:50%;
+  background:var(--ivory);
+  padding:18px;
+  object-fit:contain;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,185,136,0.3);
+}
+.hero-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(54px, 11vw, 84px);
+  line-height:0.95;
+  font-weight:500;
+  margin-bottom:16px;
+  letter-spacing:-0.5px;
+  color:var(--ivory);
+}
+.hero-title em{
+  font-style:italic;
+  color:var(--ivory);
+  font-weight:500;
+}
+.hero-subtitle{
+  font-family:'Manrope', sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:6px;
+  color:rgba(245,242,234,0.85);
+  margin-bottom:24px;
+  text-transform:uppercase;
+}
+.hero-stamp{
+  display:inline-block;
+  padding:7px 16px;
+  border:1px solid rgba(212,185,136,0.5);
+  border-radius:2px;
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold-soft);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:24px;
+}
+.hero-byline{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:18px;
+  color:rgba(245,242,234,0.85);
+  margin-bottom:20px;
+  line-height:1.5;
+  max-width:480px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.hero-location{
+  font-family:'Manrope', sans-serif;
+  font-size:11px;
+  letter-spacing:3px;
+  color:rgba(245,242,234,0.6);
+  text-transform:uppercase;
+  font-weight:500;
+  margin-bottom:30px;
+}
+.hero-specs{
+  display:flex;
+  justify-content:center;
+  gap:32px;
+  padding-top:24px;
+  border-top:1px solid rgba(245,242,234,0.15);
+  flex-wrap:wrap;
+}
+.hero-spec{text-align:center; min-width:60px}
+.hero-spec-num{
+  font-family:'Cormorant Garamond', serif;
+  font-size:30px;
+  color:var(--gold-soft);
+  line-height:1;
+  margin-bottom:4px;
+  font-weight:500;
+}
+.hero-spec-label{
+  font-family:'Manrope', sans-serif;
+  font-size:9px;
+  letter-spacing:2px;
+  color:rgba(245,242,234,0.6);
+  text-transform:uppercase;
+  font-weight:500;
+}
+
+main{
+  position:relative;
+  z-index:2;
+}
+
+.section{
+  max-width:680px;
+  margin:0 auto;
+  padding:60px 26px 20px;
+}
+
+.section-tag{
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--leaf);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.section-tag::before{
+  content:'';
+  width:24px;
+  height:1px;
+  background:var(--leaf);
+}
+
+.section-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:40px;
+  font-weight:500;
+  line-height:1.1;
+  margin-bottom:14px;
+  color:var(--ink);
+  letter-spacing:-0.3px;
+}
+.section-title em{
+  font-style:italic;
+  color:var(--leaf);
+  font-weight:500;
+}
+
+.section-intro{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:18px;
+  color:var(--ink-soft);
+  margin-bottom:32px;
+  line-height:1.55;
+  max-width:540px;
+}
+
+.letter{
+  background:var(--bone);
+  padding:42px 32px;
+  border-radius:3px;
+  border:1px solid var(--border-soft);
+  position:relative;
+  font-family:'Cormorant Garamond', serif;
+  font-size:18px;
+  line-height:1.65;
+  color:var(--ink-soft);
+}
+.letter::before{
+  content:'"';
+  position:absolute;
+  top:-10px;
+  left:24px;
+  font-family:'Cormorant Garamond', serif;
+  font-size:88px;
+  color:var(--gold-warm);
+  line-height:1;
+  font-style:italic;
+  font-weight:500;
+}
+.letter p{margin-bottom:16px}
+.letter-cap{
+  font-family:'Cormorant Garamond', serif;
+  font-size:48px;
+  float:left;
+  line-height:0.9;
+  margin:6px 8px 0 0;
+  color:var(--leaf);
+  font-weight:500;
+}
+.letter-sign{
+  margin-top:28px;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:flex-end;
+  gap:14px;
+}
+.letter-sign-name{
+  font-family:'Dancing Script', cursive;
+  font-size:38px;
+  color:var(--leaf);
+  line-height:0.8;
+  font-weight:600;
+}
+.letter-sign-meta{flex:1; padding-bottom:4px}
+.letter-sign-role{
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:2.5px;
+  color:var(--leaf);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:2px;
+}
+.letter-sign-extra{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--ink-muted);
+}
+
+.wifi-card{
+  background:linear-gradient(135deg, var(--noir) 0%, var(--noir-deep) 100%);
+  color:var(--ivory);
+  padding:34px 28px;
+  border-radius:3px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 18px 50px rgba(26,26,26,0.18);
+}
+.wifi-card::before{
+  content:'';
+  position:absolute;
+  top:-40px;
+  right:-40px;
+  width:140px;
+  height:140px;
+  background:radial-gradient(circle, rgba(212,185,136,0.18) 0%, transparent 70%);
+  border-radius:50%;
+}
+.wifi-label{
+  font-family:'Manrope', sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  color:rgba(245,242,234,0.6);
+  text-transform:uppercase;
+  margin-bottom:18px;
+  font-weight:500;
+}
+.wifi-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:26px;
+  margin-bottom:24px;
+  font-weight:500;
+  font-style:italic;
+}
+.wifi-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:1px solid rgba(245,242,234,0.12);
+  gap:12px;
+  flex-wrap:wrap;
+}
+.wifi-row:last-child{border-bottom:none}
+.wifi-row-label{
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  color:rgba(245,242,234,0.65);
+  text-transform:uppercase;
+  font-weight:500;
+}
+.wifi-row-value{
+  font-family:'Cormorant Garamond', serif;
+  font-size:19px;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.copy-btn{
+  background:rgba(212,185,136,0.15);
+  border:1px solid rgba(212,185,136,0.4);
+  color:var(--gold-soft);
+  font-family:'Manrope', sans-serif;
+  font-size:9px;
+  letter-spacing:2px;
+  padding:5px 11px;
+  border-radius:100px;
+  cursor:pointer;
+  text-transform:uppercase;
+  transition:all 0.3s ease;
+  font-weight:600;
+}
+.copy-btn:hover{background:rgba(212,185,136,0.3)}
+.copy-btn.copied{background:var(--gold-soft); color:var(--noir-deep); border-color:var(--gold-soft)}
+
+.checkin-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:30px;
+}
+.checkin-card{
+  background:var(--ivory);
+  border:1px solid var(--border);
+  padding:22px 16px;
+  text-align:center;
+  border-radius:3px;
+}
+.checkin-card-label{
+  font-family:'Manrope', sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--leaf);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:6px;
+}
+.checkin-card-time{
+  font-family:'Cormorant Garamond', serif;
+  font-size:32px;
+  color:var(--ink);
+  font-weight:500;
+}
+
+.steps{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.step{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+}
+.step-num{
+  flex-shrink:0;
+  width:34px;
+  height:34px;
+  border:1px solid var(--leaf);
+  color:var(--leaf);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cormorant Garamond', serif;
+  font-size:14px;
+  font-weight:600;
+  font-style:italic;
+}
+.step-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:20px;
+  margin-bottom:4px;
+  color:var(--ink);
+  font-weight:500;
+}
+.step-desc{
+  font-family:'Manrope', sans-serif;
+  font-size:14px;
+  color:var(--ink-soft);
+  line-height:1.6;
+}
+.step-desc strong{color:var(--ink); font-weight:600}
+
+.notice{
+  background:var(--ivory);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold-warm);
+  padding:20px 22px;
+  margin-bottom:14px;
+  border-radius:0 3px 3px 0;
+}
+.notice-label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--leaf);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:8px;
+}
+.notice-label svg{width:14px; height:14px}
+.notice-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:19px;
+  color:var(--ink);
+  margin-bottom:6px;
+  font-weight:500;
+}
+.notice-desc{
+  font-family:'Manrope', sans-serif;
+  font-size:14px;
+  color:var(--ink-soft);
+  line-height:1.6;
+}
+.notice-desc strong{color:var(--ink); font-weight:600}
+
+.accordion-item{border-bottom:1px solid var(--border)}
+.accordion-item:first-child{border-top:1px solid var(--border)}
+.accordion-header{
+  width:100%;
+  padding:22px 0;
+  background:none;
+  border:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  text-align:left;
+  font-family:inherit;
+}
+.accordion-header-left{display:flex; align-items:center; gap:18px; flex:1}
+.acc-num{
+  font-family:'Cormorant Garamond', serif;
+  font-size:18px;
+  color:var(--gold-warm);
+  font-style:italic;
+  font-weight:600;
+  width:24px;
+  flex-shrink:0;
+}
+.acc-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:20px;
+  color:var(--ink);
+  margin-bottom:2px;
+  font-weight:500;
+}
+.acc-sub{
+  font-family:'Manrope', sans-serif;
+  font-size:12px;
+  color:var(--ink-muted);
+  font-weight:400;
+}
+.acc-chev{
+  width:18px;
+  height:18px;
+  color:var(--leaf);
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  flex-shrink:0;
+}
+.accordion-item.open .acc-chev{transform:rotate(180deg)}
+.accordion-body{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.accordion-body-inner{padding:0 0 24px 42px}
+.accordion-body ul{list-style:none}
+.accordion-body li{
+  padding:8px 0 8px 18px;
+  position:relative;
+  font-family:'Manrope', sans-serif;
+  font-size:14px;
+  color:var(--ink-soft);
+  line-height:1.6;
+}
+.accordion-body li::before{
+  content:'•';
+  position:absolute;
+  left:0;
+  color:var(--gold-warm);
+  font-weight:bold;
+}
+.accordion-body strong{color:var(--ink); font-weight:600}
+
+.bookshelf{
+  background:linear-gradient(135deg, var(--sand) 0%, var(--bone) 100%);
+  padding:48px 32px;
+  border-radius:3px;
+  border:1px solid var(--border-soft);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.bookshelf::before{
+  content:'';
+  position:absolute;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:60px;
+  height:1px;
+  background:var(--gold-warm);
+  opacity:0.6;
+}
+.bookshelf-tag{
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--leaf-deep);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:14px;
+  margin-top:10px;
+}
+.bookshelf-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:34px;
+  font-weight:500;
+  margin-bottom:18px;
+  color:var(--ink);
+  line-height:1.15;
+}
+.bookshelf-title em{
+  color:var(--leaf);
+  font-style:italic;
+}
+.bookshelf-desc{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:17px;
+  color:var(--ink-soft);
+  line-height:1.6;
+  max-width:480px;
+  margin:0 auto 22px;
+}
+.bookshelf-quote{
+  font-family:'Dancing Script', cursive;
+  font-size:22px;
+  color:var(--leaf-deep);
+  font-weight:600;
+  line-height:1.4;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:3px;
+  overflow:hidden;
+}
+@media (min-width:520px){
+  .services-grid{grid-template-columns:repeat(3, 1fr)}
+}
+.service-item{
+  background:var(--ivory);
+  padding:20px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+}
+.service-icon{
+  width:38px;
+  height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--leaf);
+}
+.service-icon svg{width:24px; height:24px}
+.service-name{
+  font-family:'Manrope', sans-serif;
+  font-size:11px;
+  letter-spacing:0.5px;
+  color:var(--ink);
+  font-weight:500;
+  line-height:1.3;
+}
+
+.places{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.place{
+  background:var(--ivory);
+  border:1px solid var(--border);
+  border-radius:3px;
+  overflow:hidden;
+  display:block;
+  text-decoration:none;
+  color:inherit;
+  transition:all 0.4s ease;
+}
+.place:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 36px var(--shadow);
+  border-color:var(--leaf-soft);
+}
+.place-img-ph{
+  width:100%;
+  height:170px;
+  background:linear-gradient(135deg, var(--sand), var(--bone));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:var(--leaf-soft);
+  gap:8px;
+}
+.place-img-ph svg{width:48px; height:48px; opacity:0.6}
+.place-img-ph-label{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--leaf);
+}
+.place-body{padding:22px}
+.place-kicker{
+  font-family:'Manrope', sans-serif;
+  font-size:9px;
+  letter-spacing:2.5px;
+  color:var(--gold-warm);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:8px;
+}
+.place-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:24px;
+  margin-bottom:8px;
+  color:var(--ink);
+  font-weight:500;
+  line-height:1.15;
+}
+.place-title em{color:var(--leaf); font-style:italic}
+.place-desc{
+  font-family:'Manrope', sans-serif;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  line-height:1.6;
+  margin-bottom:16px;
+}
+.place-desc strong{color:var(--ink); font-weight:600}
+.place-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+  gap:8px;
+  flex-wrap:wrap;
+}
+.place-distance{
+  font-family:'Manrope', sans-serif;
+  font-size:11px;
+  color:var(--ink-muted);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.place-distance svg{width:12px; height:12px}
+.place-cta{
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--leaf);
+  text-transform:uppercase;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.place-cta svg{width:11px; height:11px}
+
+.sapori-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.sapori-item{
+  display:flex;
+  gap:18px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+  align-items:flex-start;
+}
+.sapori-item:first-child{border-top:1px solid var(--border)}
+.sapori-num{
+  font-family:'Cormorant Garamond', serif;
+  font-size:16px;
+  color:var(--gold-warm);
+  font-style:italic;
+  font-weight:600;
+  width:28px;
+  flex-shrink:0;
+  padding-top:2px;
+}
+.sapori-name{
+  font-family:'Cormorant Garamond', serif;
+  font-size:21px;
+  color:var(--ink);
+  margin-bottom:5px;
+  font-weight:500;
+  line-height:1.2;
+}
+.sapori-name em{color:var(--leaf); font-style:italic}
+.sapori-desc{
+  font-family:'Manrope', sans-serif;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  line-height:1.55;
+}
+.sapori-desc strong{color:var(--ink); font-weight:600}
+
+.emergency-grid{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.emergency-card{
+  background:var(--ivory);
+  border:1px solid var(--border);
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-radius:3px;
+}
+.emergency-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--noir);
+  color:var(--ivory);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.emergency-icon svg{width:18px;height:18px}
+.emergency-body{flex:1}
+.emergency-label{
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:2.5px;
+  color:var(--leaf);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:3px;
+}
+.emergency-value{
+  font-family:'Cormorant Garamond', serif;
+  font-size:18px;
+  color:var(--ink);
+  font-weight:500;
+}
+
+footer{
+  background:var(--noir-deep);
+  color:var(--ivory);
+  padding:60px 26px 110px;
+  text-align:center;
+  position:relative;
+  margin-top:30px;
+}
+.footer-mark{
+  font-family:'Cormorant Garamond', serif;
+  font-size:36px;
+  margin-bottom:6px;
+  font-style:italic;
+  font-weight:500;
+  letter-spacing:4px;
+}
+.footer-tag{
+  font-family:'Manrope', sans-serif;
+  font-size:10px;
+  letter-spacing:5px;
+  color:var(--gold-soft);
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:24px;
+}
+.footer-quote{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:17px;
+  line-height:1.5;
+  color:rgba(245,242,234,0.8);
+  max-width:380px;
+  margin:0 auto 26px;
+}
+.footer-sign{
+  font-family:'Dancing Script', cursive;
+  font-size:36px;
+  color:var(--gold-soft);
+  font-weight:600;
+}
+.footer-luna{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:12px;
+  color:rgba(245,242,234,0.55);
+  margin-top:4px;
+}
+.footer-divider{
+  width:50px;
+  height:1px;
+  background:var(--gold-soft);
+  opacity:0.5;
+  margin:24px auto 14px;
+}
+.footer-powered{
+  font-family:'Manrope', sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  color:rgba(245,242,234,0.45);
+  text-transform:uppercase;
+  font-weight:500;
+}
+.footer-powered strong{color:var(--gold-soft); font-weight:700}
+
+.back-to-top{
+  position:fixed;
+  bottom:80px;
+  right:18px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--noir);
+  color:var(--ivory);
+  border:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 0.4s ease;
+  pointer-events:none;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(26,26,26,0.4);
+}
+.back-to-top.visible{opacity:1; transform:translateY(0); pointer-events:auto}
+.back-to-top svg{width:16px;height:16px}
+
+/* WHATSAPP FLOATING BUTTON */
+.whatsapp-float{
+  position:fixed;
+  bottom:140px;
+  right:18px;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#25D366;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 8px 24px rgba(37,211,102,0.4);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+  animation:whatsappPulse 2.5s ease-in-out infinite;
+}
+.whatsapp-float:hover{
+  transform:scale(1.08);
+  box-shadow:0 12px 32px rgba(37,211,102,0.55);
+}
+.whatsapp-float svg{
+  width:30px;
+  height:30px;
+}
+.whatsapp-float::before{
+  content:'';
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:2px solid rgba(37,211,102,0.35);
+  animation:whatsappRing 2.5s ease-out infinite;
+}
+@keyframes whatsappPulse{
+  0%, 100%{box-shadow:0 8px 24px rgba(37,211,102,0.4)}
+  50%{box-shadow:0 8px 32px rgba(37,211,102,0.6)}
+}
+@keyframes whatsappRing{
+  0%{transform:scale(1); opacity:0.7}
+  100%{transform:scale(1.4); opacity:0}
+}
+
+.powered-bar{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:rgba(250,248,242,0.95);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+  padding:13px 20px;
+  text-align:center;
+  font-family:'Manrope', sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--ink-muted);
+  text-transform:uppercase;
+  font-weight:500;
+  z-index:99;
+}
+.powered-bar strong{color:var(--leaf); font-weight:700}
+
+.observe-fade{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity 0.8s ease, transform 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+.observe-fade.visible{opacity:1; transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="lang-menu">
+  <button class="lang-btn active" onclick="setLang('it')">IT</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+
+<section class="hero">
+  <div class="hero-masthead">
+    <div class="hero-masthead-left">
+      <span data-i18n="masthead_left">Talsano · Taranto · Puglia</span>
+    </div>
+    <div data-i18n="masthead_right">No. 01 · Edizione Ospite</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-issue" data-i18n="hero_issue">La Vostra Guida</div>
+    <span class="hero-greet" data-i18n="hero_greet">benvenuti al</span>
+    <img class="hero-logo" src="data:image/jpeg;base64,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" alt="Musa B&B Logo" />
+    <h1 class="hero-title">Musa B&amp;B</h1>
+    <div class="hero-subtitle">A Talsano Retreat</div>
+    <div class="hero-stamp" data-i18n="hero_stamp">★ B&amp;B · Pet-friendly</div>
+    <div class="hero-byline" data-i18n="hero_byline">«Tra il mare Jonio e la Magna Grecia, una casa ispirata alle Muse»</div>
+    <div class="hero-location">Talsano · Taranto</div>
+    <div class="hero-specs">
+      <div class="hero-spec"><div class="hero-spec-num">3</div><div class="hero-spec-label" data-i18n="spec_rooms">Camere</div></div>
+      <div class="hero-spec"><div class="hero-spec-num">3</div><div class="hero-spec-label" data-i18n="spec_baths">Bagni privati</div></div>
+      <div class="hero-spec"><div class="hero-spec-num">1</div><div class="hero-spec-label" data-i18n="spec_beach">km al mare</div></div>
+      <div class="hero-spec"><div class="hero-spec-num">12</div><div class="hero-spec-label" data-i18n="spec_center">km al centro</div></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<section class="section" id="letter">
+  <div class="section-tag" data-i18n="tag_letter">Lettera dei host</div>
+  <h2 class="section-title" data-i18n="letter_title">Benvenuti al <em>Musa</em></h2>
+  <div class="letter observe-fade">
+    <p><span class="letter-cap">B</span><span data-i18n="letter_p1">envenuti al Musa B&amp;B. Siamo felici di accogliervi nella nostra casa, pensata e curata con la stessa cura che si riserva agli amici di sempre. Il nome Musa non è casuale: è ispirato a chi sa creare bellezza, e qui a Talsano abbiamo voluto creare un piccolo angolo di pace tra il mare Jonio e la storia millenaria di Taranto.</span></p>
+    <p data-i18n="letter_p2">Vi lasciamo le chiavi di un B&amp;B con tre camere indipendenti, ognuna con bagno privato, aria condizionata, TV e prese USB. Posizione strategica: la litoranea salentina è a 1 km, il centro storico di Taranto a 12 minuti d'auto, e siete vicinissimi a pizzerie, ristoranti e tutto quello che vi serve.</p>
+    <p data-i18n="letter_p3">Nelle prossime pagine trovate tutto: il Wi-Fi, come arrivare, le spiagge migliori della costa, dove mangiare la vera cucina tarantina e cosa vedere nei dintorni. Per qualsiasi cosa siamo a un messaggio di distanza — chiamate o scriveteci. Buon soggiorno a Taranto!</p>
+    <div class="letter-sign">
+      <div class="letter-sign-name">Musa</div>
+      <div class="letter-sign-meta">
+        <div class="letter-sign-role" data-i18n="letter_role">I vostri host</div>
+        <div class="letter-sign-extra" data-i18n="letter_extra">Talsano · Taranto, Puglia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="wifi">
+  <div class="section-tag" data-i18n="tag_essentials">Essenziali</div>
+  <h2 class="section-title" data-i18n="wifi_title">Wi-Fi & <em>Work Station</em></h2>
+  <p class="section-intro" data-i18n="wifi_intro">Connessione Wi-Fi disponibile in tutta la struttura. Per il lavoro abbiamo predisposto spazi dedicati con scrivania e prese USB in ogni camera.</p>
+  <div class="wifi-card observe-fade">
+    <div class="wifi-label">Network · Musa B&B</div>
+    <div class="wifi-title" data-i18n="wifi_card_title">Connettetevi senza pensieri</div>
+    <div class="wifi-row">
+      <span class="wifi-row-label" data-i18n="wifi_network">Nome rete</span>
+      <span class="wifi-row-value">MusaBB</span>
+    </div>
+    <div class="wifi-row">
+      <span class="wifi-row-label" data-i18n="wifi_password">Password</span>
+      <span class="wifi-row-value">
+        <span id="wifi-pw">Talsano2026</span>
+        <button class="copy-btn" onclick="copyWifi(this)" data-i18n="copy">Copia</button>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="arrivo">
+  <div class="section-tag" data-i18n="tag_arrival">Il vostro arrivo</div>
+  <h2 class="section-title" data-i18n="arrival_title">Come <em>arrivate</em></h2>
+  <p class="section-intro" data-i18n="arrival_intro">Il B&B si trova a Talsano, quartiere residenziale tranquillo a sud di Taranto. Vi accogliamo personalmente: avvisateci appena avete un orario di arrivo.</p>
+  <div class="checkin-grid observe-fade">
+    <div class="checkin-card">
+      <div class="checkin-card-label">Check-in</div>
+      <div class="checkin-card-time">15:00</div>
+    </div>
+    <div class="checkin-card">
+      <div class="checkin-card-label">Check-out</div>
+      <div class="checkin-card-time">10:30</div>
+    </div>
+  </div>
+  <div class="steps observe-fade">
+    <div class="step">
+      <div class="step-num">i.</div>
+      <div>
+        <div class="step-title" data-i18n="arr1_title">Avvisateci dell'orario</div>
+        <div class="step-desc" data-i18n="arr1_desc">Quando avete un'idea di quando arrivate, chiamateci o scriveteci su WhatsApp ai numeri <strong>328 0078787</strong> · <strong>379 1188527</strong> · <strong>389 1347287</strong>. Vi diciamo dove trovarci.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">ii.</div>
+      <div>
+        <div class="step-title" data-i18n="arr2_title">In auto · Aeroporto · Treno</div>
+        <div class="step-desc" data-i18n="arr2_desc"><strong>In auto</strong>: dall'A14 uscita Massafra-Taranto, poi seguire indicazioni per Talsano (15 min). <strong>Treno</strong>: stazione Taranto Centrale a 12 km. <strong>Aeroporto</strong>: Brindisi (75 km) o Bari (95 km). Per il <strong>servizio navetta</strong> da/per aeroporto chiedeteci preventivo.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">iii.</div>
+      <div>
+        <div class="step-title" data-i18n="arr3_title">Parcheggio in strada</div>
+        <div class="step-desc" data-i18n="arr3_desc"><strong>Parcheggio gratuito videosorvegliato</strong> in strada davanti alla struttura. Posti disponibili anche per persone con disabilità. La struttura è interamente al piano terra e accessibile.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">iv.</div>
+      <div>
+        <div class="step-title" data-i18n="arr4_title">Tour della casa</div>
+        <div class="step-desc" data-i18n="arr4_desc">Cinque minuti per mostrarvi tutto: la cucina comune per la colazione, il giardino, l'aria condizionata, il bagno della vostra camera. Vi diamo anche qualche consiglio sulle spiagge e i ristoranti migliori in zona.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="notices">
+  <div class="section-tag" data-i18n="tag_practical">Da sapere</div>
+  <h2 class="section-title" data-i18n="notices_title">Note <em>pratiche</em></h2>
+  <p class="section-intro" data-i18n="notices_intro">Tre dettagli da sapere prima dell'arrivo. Vi semplificano il soggiorno.</p>
+  <div class="observe-fade">
+    <div class="notice">
+      <div class="notice-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        <span data-i18n="notice1_label">Parcheggio</span>
+      </div>
+      <div class="notice-title" data-i18n="notice1_title">Parcheggio in strada videosorvegliato</div>
+      <div class="notice-desc" data-i18n="notice1_desc">Parcheggio <strong>gratuito in strada</strong> davanti alla struttura, con <strong>videosorveglianza</strong>. C'è anche <strong>parcheggio per disabili</strong>. La struttura è al piano terra ed è interamente accessibile alle persone con disabilità.</div>
+    </div>
+    <div class="notice">
+      <div class="notice-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 5.172C10 3.418 8.598 2 6.957 2 5.32 2 4 3.42 4 5.172c0 .894.494 1.798.864 2.348l3.13 4.348L11.13 7.52c.37-.55.864-1.454.864-2.348M20 5.172C20 3.418 18.598 2 16.957 2 15.32 2 14 3.42 14 5.172c0 .894.494 1.798.864 2.348l3.13 4.348 3.13-4.348c.37-.55.864-1.454.864-2.348"/></svg>
+        <span data-i18n="notice2_label">Pet-friendly</span>
+      </div>
+      <div class="notice-title" data-i18n="notice2_title">Animali ammessi su richiesta</div>
+      <div class="notice-desc" data-i18n="notice2_desc">Siamo <strong>pet-friendly</strong>: gli amici a quattro zampe sono benvenuti previa richiesta. Mettiamo anche a disposizione <strong>ciotole per animali</strong>. Potrebbe essere richiesto un piccolo supplemento. Avvisateci prima dell'arrivo!</div>
+    </div>
+    <div class="notice">
+      <div class="notice-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        <span data-i18n="notice3_label">Non si fuma</span>
+      </div>
+      <div class="notice-title" data-i18n="notice3_title">Struttura interamente non fumatori</div>
+      <div class="notice-desc" data-i18n="notice3_desc">Il Musa B&B è una <strong>struttura interamente non fumatori</strong>. Per fumare avete a disposizione il giardino esterno, dove abbiamo predisposto un'area dedicata. Grazie per il rispetto!</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="comfort">
+  <div class="section-tag" data-i18n="tag_inroom">In casa</div>
+  <h2 class="section-title" data-i18n="comfort_title">La <em>vostra</em> camera</h2>
+  <p class="section-intro" data-i18n="comfort_intro">Tutte le camere sono indipendenti, con bagno privato interno. Ecco come funziona tutto.</p>
+  <div class="observe-fade">
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        <div class="accordion-header-left">
+          <div class="acc-num">i.</div>
+          <div>
+            <div class="acc-title" data-i18n="acc_breakfast_title">Colazione & cucina comune</div>
+            <div class="acc-sub" data-i18n="acc_breakfast_sub">Cucina attrezzata · macchina del caffè</div>
+          </div>
+        </div>
+        <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner"><ul>
+        <li data-i18n="break1">Nella <strong>cucina comune</strong> trovate tutto per la colazione: macchina da caffè, bollitore, microonde e frigorifero.</li>
+        <li data-i18n="break2">Il <strong>tavolo da pranzo</strong> è a vostra disposizione per le colazioni in compagnia degli altri ospiti.</li>
+        <li data-i18n="break3">Stoviglie, tazze, cucchiaini e <strong>angolo cottura</strong> attrezzato.</li>
+        <li data-i18n="break4">In zona ci sono ottime <strong>pasticcerie</strong> per cornetti caldi al mattino — chiedeteci dove andiamo noi.</li>
+        <li data-i18n="break5">Per pranzo o cena: la <em>litoranea salentina</em> è a 1 km, le pizzerie a 500 metri.</li>
+      </ul></div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        <div class="accordion-header-left">
+          <div class="acc-num">ii.</div>
+          <div>
+            <div class="acc-title" data-i18n="acc_climate_title">Aria condizionata & riscaldamento</div>
+            <div class="acc-sub" data-i18n="acc_climate_sub">In ogni camera, autonoma</div>
+          </div>
+        </div>
+        <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner"><ul>
+        <li data-i18n="clim1">Ogni camera ha la <strong>propria aria condizionata</strong> con telecomando dedicato.</li>
+        <li data-i18n="clim2">In <strong>estate</strong> (luglio/agosto fa molto caldo a Taranto): tasto <strong>COOL</strong>, temperatura 24°–26°.</li>
+        <li data-i18n="clim3">In <strong>inverno</strong>: tasto <strong>HEAT</strong> per il caldo, oltre al riscaldamento centralizzato.</li>
+        <li data-i18n="clim4">Le finestre hanno <strong>zanzariere</strong> — utili nelle sere d'estate.</li>
+        <li data-i18n="clim5">Se uscite per la giornata, vi chiediamo gentilmente di <strong>spegnere</strong>.</li>
+      </ul></div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        <div class="accordion-header-left">
+          <div class="acc-num">iii.</div>
+          <div>
+            <div class="acc-title" data-i18n="acc_room_title">La vostra camera</div>
+            <div class="acc-sub" data-i18n="acc_room_sub">Matrimoniale · Tripla · Famigliare</div>
+          </div>
+        </div>
+        <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner"><ul>
+        <li data-i18n="room1">Ogni camera ha <strong>TV, scrivania, armadio</strong> e <strong>prese USB</strong> per ricaricare laptop e smartphone.</li>
+        <li data-i18n="room2"><strong>Camera Matrimoniale</strong>: comoda e spaziosa, ideale per coppie.</li>
+        <li data-i18n="room3"><strong>Camera Tripla</strong>: letto matrimoniale + letto singolo, con accesso privato al giardino.</li>
+        <li data-i18n="room4"><strong>Camera Famigliare</strong>: letto matrimoniale + letto a castello, ideale per vacanze in famiglia.</li>
+        <li data-i18n="room5">Pavimento in <strong>marmo o piastrelle</strong>, fresco anche d'estate.</li>
+      </ul></div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        <div class="accordion-header-left">
+          <div class="acc-num">iv.</div>
+          <div>
+            <div class="acc-title" data-i18n="acc_bathroom_title">Bagno privato</div>
+            <div class="acc-sub" data-i18n="acc_bathroom_sub">Asciugamani, prodotti, asciugacapelli</div>
+          </div>
+        </div>
+        <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner"><ul>
+        <li data-i18n="bath1">Ogni camera ha il <strong>bagno privato</strong> con doccia, WC e bidet.</li>
+        <li data-i18n="bath2"><strong>Asciugamani</strong>, carta igienica e <strong>prodotti da bagno in omaggio</strong> sono inclusi.</li>
+        <li data-i18n="bath3"><strong>Asciugacapelli</strong> in dotazione.</li>
+        <li data-i18n="bath4">Per <strong>asciugamani da mare</strong> portate i vostri, oppure chiedeteci.</li>
+        <li data-i18n="bath5"><strong>Ferro da stiro</strong> a richiesta — basta chiedercelo.</li>
+      </ul></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="bookshelf">
+  <div class="bookshelf observe-fade">
+    <div class="bookshelf-tag" data-i18n="bookshelf_tag">Da Musa</div>
+    <h2 class="bookshelf-title" data-i18n="bookshelf_title">Il <em>giardino</em> & lo spazio comune</h2>
+    <p class="bookshelf-desc" data-i18n="bookshelf_desc">Oltre alla vostra camera, avete a disposizione tutto il <strong>giardino esterno</strong> con arredamento da esterno, perfetto per godere del clima mite di Taranto. La <strong>cucina comune</strong> è il cuore della casa: ci si conosce davanti a un caffè, si chiacchiera con altri viaggiatori, si scopre dove andare il giorno dopo. Per chi viaggia per lavoro, abbiamo predisposto <strong>postazioni dedicate</strong> con scrivania e Wi-Fi veloce. Talsano è tranquilla — la perfetta base per esplorare la Magna Grecia.</p>
+    <div class="bookshelf-quote" data-i18n="bookshelf_quote">«Il viaggio è la sola arte di cui siamo insieme creatori e spettatori.»</div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-tag" data-i18n="tag_services">A vostra disposizione</div>
+  <h2 class="section-title" data-i18n="services_title">Tutti i <em>servizi</em></h2>
+  <p class="section-intro" data-i18n="services_intro">Tutto incluso nel soggiorno. Una struttura accessibile, accogliente, con tutti i comfort.</p>
+  <div class="services-grid observe-fade">
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12.5a11 11 0 0114 0"/><path d="M1.5 9a16 16 0 0121 0"/><path d="M8.5 16a6 6 0 017 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div>
+      <div class="service-name" data-i18n="svc_wifi">Wi-Fi gratuito</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="13" rx="1"/><path d="M2 10h20M6 19v2M18 19v2"/></svg></div>
+      <div class="service-name" data-i18n="svc_tv">TV in camera</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v6M5 8l7 4 7-4M5 8v8l7 4 7-4V8"/></svg></div>
+      <div class="service-name" data-i18n="svc_ac">Aria condizionata</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9h14l-1 11H6z"/><path d="M9 9V5a3 3 0 016 0v4"/></svg></div>
+      <div class="service-name" data-i18n="svc_kitchen">Cucina comune</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></div>
+      <div class="service-name" data-i18n="svc_garden">Giardino</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <div class="service-name" data-i18n="svc_parking">Parcheggio strada</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M3 12c2-5 5-7 9-7s7 2 9 7c-2 5-5 7-9 7s-7-2-9-7z"/></svg></div>
+      <div class="service-name" data-i18n="svc_video">Videosorveglianza</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M5 12c0-3 3-6 7-6s7 3 7 6M5 12c0 3 3 6 7 6s7-3 7-6"/></svg></div>
+      <div class="service-name" data-i18n="svc_pet">Pet-friendly</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18v12H3z M9 6v12 M15 6v12"/></svg></div>
+      <div class="service-name" data-i18n="svc_workstation">Work station</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="18" r="3"/><circle cx="16" cy="18" r="3"/><path d="M8 18h8M3 18l3-12h12l3 12"/></svg></div>
+      <div class="service-name" data-i18n="svc_shuttle">Navetta su richiesta</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 17h2M9 17h6M19 17h2M5 17V7l3-3h8l3 3v10"/></svg></div>
+      <div class="service-name" data-i18n="svc_rental">Autonoleggio</div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8 6 4 10 4 14a8 8 0 0016 0c0-4-4-8-8-12z"/></svg></div>
+      <div class="service-name" data-i18n="svc_accessible">Accessibile disabili</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="food">
+  <div class="section-tag" data-i18n="tag_food">A tavola</div>
+  <h2 class="section-title" data-i18n="food_title">Dove <em>mangiamo noi</em></h2>
+  <p class="section-intro" data-i18n="food_intro">Selezione personale dei posti che frequentiamo davvero a Talsano e dintorni. Tap per le indicazioni su Google Maps.</p>
+  <div class="places observe-fade">
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Kent+Beer+Pizza+Grill+Talsano" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6c-3 0-6 3-6 6s3 6 6 6 6-3 6-6"/></svg>
+        <div class="place-img-ph-label">Kent Beer Pizza</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_kent">Talsano · Pizza & birra</div>
+        <div class="place-title">Kent <em>Beer Pizza Grill</em></div>
+        <div class="place-desc" data-i18n="kent_desc">Una delle pizzerie più amate di Talsano. Pizza con impasto a <strong>lunga lievitazione 36-48 ore</strong>, classica o speciale, anche con bordo ripieno di ricotta. Da provare la <strong>birra scura Kent Scotch Ale</strong> di produzione propria. Atmosfera informale, perfetta per una serata rilassata.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>5 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Donna+Lucia+Talsano+pizzeria" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg>
+        <div class="place-img-ph-label">Donna Lucia</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_donna">Talsano · Forno a legna</div>
+        <div class="place-title">Donna <em>Lucia</em></div>
+        <div class="place-desc" data-i18n="donna_desc">Una delle pizzerie storiche di Talsano, famosa in tutta Taranto. Pizza nella miglior <strong>tradizione napoletana</strong>, impasto leggero cotto rigorosamente nel <strong>forno a legna</strong>. Atmosfera familiare, prezzi onesti. Prenotate il fine settimana, è sempre piena.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>4 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Il+Pineta+ristorante+Talsano+Taranto" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M6 8c0 3 6 4 6 4s6-1 6-4M4 14c0 3 8 4 8 4s8-1 8-4"/></svg>
+        <div class="place-img-ph-label">Il Pineta</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_pineta">Litoranea · Cena importante</div>
+        <div class="place-title">Il <em>Pineta</em></div>
+        <div class="place-desc" data-i18n="pineta_desc">Ristorante, pizzeria, enoteca e gelateria — tutto in uno. Sulla <strong>litoranea salentina</strong>, è il punto di riferimento del territorio. <strong>Pesce fresco</strong>, pasticceria propria, vini selezionati e birre artigianali. Per una cena curata in un'unica destinazione.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>7 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Pink+ristorante+pizzeria+Taranto" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+        <div class="place-img-ph-label">Pink</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_pink">Viale Jonio · Famiglia</div>
+        <div class="place-title">Pink <em>Ristorante Pizzeria</em></div>
+        <div class="place-desc" data-i18n="pink_desc">Sul <strong>Viale Jonio</strong>, ottima opzione per chi vuole pizza e cucina di mare in un ambiente familiare. <strong>Tavoli all'aperto</strong> nelle sere d'estate, consegna a domicilio se preferite restare in B&B. Buon rapporto qualità/prezzo.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>6 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Le+Caprice+Taranto+pizza+puccia" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="10" ry="6"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/></svg>
+        <div class="place-img-ph-label">Le Caprice</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_caprice">Lido Bruno · Puccia & forno legna</div>
+        <div class="place-title">Le <em>Caprice</em></div>
+        <div class="place-desc" data-i18n="caprice_desc">Pizzeria e <strong>pucceria d'asporto</strong> con forno a legna su <strong>Via Lido Bruno</strong>. La <em>puccia</em> è il pane tipico salentino: rotonda, croccante fuori, soffice dentro, farcita come una piadina. Provate la classica con tonno, mozzarella, pomodoro e capperi.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>10 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Vico+pizzeria+citta+vecchia+Taranto" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 22V8l5-3v17M8 22V5l5 2v15M13 22V7l5 3v12M3 22h18"/></svg>
+        <div class="place-img-ph-label">Vico Food</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_vico">Città Vecchia · Pizza creativa</div>
+        <div class="place-title">Vico <em>Food, Drink & Balocchi</em></div>
+        <div class="place-desc" data-i18n="vico_desc">Nel cuore della <strong>città vecchia di Taranto</strong>: pizzeria creativa con condimenti originali e tavolini all'esterno tra i vicoli antichi. Perfetto se volete unire una serata in centro alla cena. Vale il viaggio fino al centro storico.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>15 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section class="section" id="around">
+  <div class="section-tag" data-i18n="tag_around">Nei dintorni</div>
+  <h2 class="section-title" data-i18n="around_title">Spiagge, mare & <em>Magna Grecia</em></h2>
+  <p class="section-intro" data-i18n="around_intro">A 1 km dalla litoranea salentina, a 12 km dal centro storico di Taranto. Ecco cosa non potete perdervi.</p>
+  <div class="places observe-fade">
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Gandoli+Bay+Taranto" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 18c2-3 5-3 7 0c2-3 5-3 7 0c2-3 5-3 7 0M2 22h20M3 14l9-9 9 9"/></svg>
+        <div class="place-img-ph-label">Gandoli Bay</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_gandoli">Spiaggia · Sabbia fine</div>
+        <div class="place-title">Spiaggia di <em>Gandoli Bay</em></div>
+        <div class="place-desc" data-i18n="gandoli_desc">Una delle spiagge più <strong>vicine al B&B</strong> (2 km). Sabbia fine, acqua cristallina e fondali bassi — perfetta anche per chi viaggia con bambini. Lido attrezzato con ombrelloni e ristorante.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>5 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Posto+Vecchio+Taranto" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s4-8 10-8 10 8 10 8M2 18c2-3 4-3 6 0c2-3 4-3 6 0c2-3 4-3 6 0"/></svg>
+        <div class="place-img-ph-label">Posto Vecchio</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_posto">Spiaggia · Famiglie</div>
+        <div class="place-title">Spiaggia di <em>Posto Vecchio</em></div>
+        <div class="place-desc" data-i18n="posto_desc">A 2,8 km, una delle spiagge più amate dai locali. <strong>Sabbia bianca</strong>, acqua bassa, perfetta per le famiglie. Ci sono sia tratti liberi che lidi attrezzati. Ottima per il tramonto.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>7 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Castello+Aragonese+Taranto" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V9l3-3v15M6 9V6l3-3v18M9 21V3l3 3v15M12 21V6l3-3v18M15 21V3l3 3v15M18 21V6l3 3v12M3 21h18"/></svg>
+        <div class="place-img-ph-label">Castello Aragonese</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_castello">Storia · Città Vecchia</div>
+        <div class="place-title">Castello <em>Aragonese</em></div>
+        <div class="place-desc" data-i18n="castello_desc">Il simbolo di Taranto, all'imbocco del <strong>Mar Piccolo</strong>. Costruito nel XV secolo, oggi sede della Marina Militare ma <strong>visitabile gratuitamente</strong> con guide militari. Da abbinare a una passeggiata nella <strong>Città Vecchia</strong>, sull'isola del centro storico.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>15 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=MARTA+Museo+Nazionale+Archeologico+Taranto" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V9l9-6 9 6v12M9 21v-8h6v8M3 21h18"/><circle cx="12" cy="13" r="2"/></svg>
+        <div class="place-img-ph-label">MARTA</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_marta">UNESCO · Magna Grecia</div>
+        <div class="place-title">Museo <em>Archeologico (MARTA)</em></div>
+        <div class="place-desc" data-i18n="marta_desc">Uno dei <strong>musei archeologici più importanti d'Italia</strong>. Ospita gli <strong>Ori di Taranto</strong>, gioielli di epoca magnogreca leggendari. Imperdibile per capire la storia della Taranto antica, una delle più importanti polis della Magna Grecia.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>15 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Ponte+Girevole+Taranto" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 16h20M4 16V8M8 16V8M16 16V8M20 16V8M2 20h20"/></svg>
+        <div class="place-img-ph-label">Ponte Girevole</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_ponte">Iconico · Ingegneria</div>
+        <div class="place-title">Il <em>Ponte Girevole</em></div>
+        <div class="place-desc" data-i18n="ponte_desc">Uno dei pochi <strong>ponti girevoli d'Italia</strong>: collega la Città Vecchia al Borgo Nuovo, e si apre <strong>ruotando su sé stesso</strong> per far passare le navi militari. Un'esperienza unica vederlo in azione. Ottima passeggiata serale lungo il <strong>Mar Piccolo</strong>.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>15 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <a class="place" href="https://www.google.com/maps/search/?api=1&query=Lido+Silvana+Pulsano+spiaggia" target="_blank" rel="noopener">
+      <div class="place-img-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 18c2-3 5-3 7 0c2-3 5-3 7 0c2-3 5-3 7 0M12 2v8M8 6l4-4 4 4"/></svg>
+        <div class="place-img-ph-label">Lido Silvana</div>
+      </div>
+      <div class="place-body">
+        <div class="place-kicker" data-i18n="kick_silvana">Spiaggia · Pineta</div>
+        <div class="place-title">Lido <em>Silvana</em></div>
+        <div class="place-desc" data-i18n="silvana_desc">A 9 km, una delle spiagge più belle del litorale jonico. <strong>Pineta a pochi passi dalla riva</strong>, sabbia bianca, scogliere a strapiombo. Perfetta per chi cerca natura e tranquillità. Ci sono lidi attrezzati e tratti liberi.</div>
+        <div class="place-meta">
+          <span class="place-distance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>15 min in auto</span>
+          <span class="place-cta" data-i18n="open_maps">Apri in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section class="section" id="sapori">
+  <div class="section-tag" data-i18n="tag_flavors">I sapori di Taranto</div>
+  <h2 class="section-title" data-i18n="flavors_title">Cose da <em>provare</em></h2>
+  <p class="section-intro" data-i18n="flavors_intro">I sapori che non potete tornare a casa senza aver assaggiato. La Puglia jonica in otto bocconi.</p>
+  <ul class="sapori-list observe-fade">
+    <li class="sapori-item">
+      <div class="sapori-num">i.</div>
+      <div>
+        <div class="sapori-name"><em>Cozze tarantine</em></div>
+        <div class="sapori-desc" data-i18n="sap1">Il prodotto-simbolo di Taranto. Le <strong>cozze nere del Mar Piccolo</strong> sono famose in tutta Italia: dolci, polpose, allevate da generazioni. Da provare gratinate al forno, all'impepata, o nella tiella di riso patate e cozze.</div>
+      </div>
+    </li>
+    <li class="sapori-item">
+      <div class="sapori-num">ii.</div>
+      <div>
+        <div class="sapori-name">Riso, patate e <em>cozze</em></div>
+        <div class="sapori-desc" data-i18n="sap2">La <strong>tiella tarantina</strong>, il piatto della tradizione. Strati di riso, patate, pomodorini, cipolla, prezzemolo e cozze nere — il tutto cotto al forno fino a diventare dorato. Si mangia tiepido, per un pranzo tradizionale.</div>
+      </div>
+    </li>
+    <li class="sapori-item">
+      <div class="sapori-num">iii.</div>
+      <div>
+        <div class="sapori-name"><em>Crudo di mare</em></div>
+        <div class="sapori-desc" data-i18n="sap3"><strong>Gamberi rossi, scampi, ostriche del Mar Piccolo, ricci di mare</strong>. Il pesce qui si mangia crudo, freschissimo. I tarantini lo chiamano "u' crud du mare" e lo gustano con un filo d'olio, limone e pane casereccio.</div>
+      </div>
+    </li>
+    <li class="sapori-item">
+      <div class="sapori-num">iv.</div>
+      <div>
+        <div class="sapori-name"><em>Puccia</em> salentina</div>
+        <div class="sapori-desc" data-i18n="sap4">Il pane tipico, rotondo e croccante, da tagliare a metà e farcire. Tonno, mozzarella, pomodoro, capperi, olive — la puccia classica. Ma esistono mille varianti. Si mangia in piedi, da asporto, ed è il comfort food di Taranto.</div>
+      </div>
+    </li>
+    <li class="sapori-item">
+      <div class="sapori-num">v.</div>
+      <div>
+        <div class="sapori-name"><em>Orecchiette</em> alle cime di rapa</div>
+        <div class="sapori-desc" data-i18n="sap5">Il piatto-bandiera della Puglia, ma a Taranto si fa con le <strong>cime di rapa locali</strong>. Pasta fatta a mano, cime amarognole, acciughe, peperoncino, mollica fritta. Ogni trattoria ha la sua versione.</div>
+      </div>
+    </li>
+    <li class="sapori-item">
+      <div class="sapori-num">vi.</div>
+      <div>
+        <div class="sapori-name"><em>Sgagliozze</em></div>
+        <div class="sapori-desc" data-i18n="sap6">Lo <strong>street food tipico tarantino</strong>: cubetti di polenta fritti, croccanti fuori e morbidi dentro. Si comprano in Città Vecchia, da chi le frigge per strada. Salate, semplici, irresistibili. Da mangiare passeggiando.</div>
+      </div>
+    </li>
+    <li class="sapori-item">
+      <div class="sapori-num">vii.</div>
+      <div>
+        <div class="sapori-name"><em>Caffè leccese</em></div>
+        <div class="sapori-desc" data-i18n="sap7">D'estate, il rito è <strong>caffè in ghiaccio con latte di mandorla</strong>. Forte, dolce, freschissimo. Si beve in qualsiasi bar dopo pranzo. Un classico pugliese che a Taranto è ancora più rituale.</div>
+      </div>
+    </li>
+    <li class="sapori-item">
+      <div class="sapori-num">viii.</div>
+      <div>
+        <div class="sapori-name"><em>Primitivo</em> di Manduria</div>
+        <div class="sapori-desc" data-i18n="sap8">Il vino rosso del territorio, prodotto a pochi km dal B&B. <strong>Manduria è la patria del Primitivo</strong>: intenso, fruttato, gradazione alta. Si abbina a tutto, dalla carne al pesce. Cercate cantine locali per visitare e degustare.</div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="section" id="contacts">
+  <div class="section-tag" data-i18n="tag_contacts">Contatti</div>
+  <h2 class="section-title" data-i18n="contacts_title">Numeri <em>utili</em></h2>
+  <p class="section-intro" data-i18n="contacts_intro">Per averli a portata di mano, in caso servano.</p>
+  <div class="emergency-grid observe-fade">
+    <div class="emergency-card">
+      <div class="emergency-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+      <div class="emergency-body">
+        <div class="emergency-label" data-i18n="emerg_112">Emergenze</div>
+        <div class="emergency-value">112</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="emergency-body">
+        <div class="emergency-label" data-i18n="emerg_musa">Musa B&B · I vostri host</div>
+        <div class="emergency-value">+39 328 0078787</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="emergency-body">
+        <div class="emergency-label" data-i18n="emerg_musa2">Musa B&B · Secondo numero</div>
+        <div class="emergency-value">+39 379 1188527</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="emergency-body">
+        <div class="emergency-label" data-i18n="emerg_pharmacy">Farmacia di turno</div>
+        <div class="emergency-value" data-i18n="emerg_pharmacy_val">Cerca su Google Maps</div>
+      </div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22V8l10-6 10 6v14M9 22v-9h6v9"/></svg></div>
+      <div class="emergency-body">
+        <div class="emergency-label" data-i18n="emerg_hospital">Ospedale SS. Annunziata</div>
+        <div class="emergency-value" data-i18n="emerg_hospital_val">Taranto · 12 km</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-mark">MUSA</div>
+  <div class="footer-tag" data-i18n="footer_tag">Bed & Breakfast · Talsano</div>
+  <div class="footer-quote" data-i18n="footer_quote">«Vi lasciamo le chiavi di una casa ispirata alle Muse. Godetevi Taranto, e tornate a trovarci.»</div>
+  <div class="footer-sign">Musa</div>
+  <div class="footer-luna" data-i18n="footer_luna">Talsano · Taranto, Puglia</div>
+  <div class="footer-divider"></div>
+  <div class="footer-powered">Powered by <strong>GuestGuide</strong></div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/393280078787?text=Ciao%20Musa%20B%26B%2C%20sono%20un%20vostro%20ospite" target="_blank" rel="noopener" aria-label="Contattaci su WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<div class="powered-bar">
+  Powered by <strong>GuestGuide</strong> · Your stay, simplified
+</div>
+
+<script>
+const translations = {
+  it: {
+    masthead_left: "Talsano · Taranto · Puglia",
+    masthead_right: "No. 01 · Edizione Ospite",
+    hero_issue: "La Vostra Guida",
+    hero_greet: "benvenuti al",
+    hero_stamp: "★ B&B · Pet-friendly",
+    hero_byline: "«Tra il mare Jonio e la Magna Grecia, una casa ispirata alle Muse»",
+    spec_rooms: "Camere",
+    spec_baths: "Bagni privati",
+    spec_beach: "km al mare",
+    spec_center: "km al centro",
+    copy: "Copia",
+    copied: "✓ Copiato"
+  },
+  en: {
+    masthead_left: "Talsano · Taranto · Apulia",
+    masthead_right: "No. 01 · Guest Edition",
+    hero_issue: "Your Guide",
+    hero_greet: "welcome to",
+    hero_stamp: "★ B&B · Pet-friendly",
+    hero_byline: "«Between the Ionian sea and Magna Graecia, a home inspired by the Muses»",
+    spec_rooms: "Rooms",
+    spec_baths: "Private baths",
+    spec_beach: "km to sea",
+    spec_center: "km to centre",
+    copy: "Copy",
+    copied: "✓ Copied"
+  }
+};
+
+let currentLang = 'it';
+function setLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn=>btn.classList.toggle('active', btn.textContent.trim().toUpperCase() === lang.toUpperCase()));
+  if(translations[lang]){
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.dataset.i18n;
+      if(translations[lang][key]) el.innerHTML = translations[lang][key];
+    });
+    const copyBtn = document.querySelector('.copy-btn');
+    if(copyBtn && !copyBtn.classList.contains('copied')) copyBtn.textContent = translations[lang].copy;
+  }
+}
+
+const scrollProgress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', ()=>{
+  const t = window.scrollY;
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  scrollProgress.style.width = (t/h)*100 + '%';
+});
+
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', ()=>backToTop.classList.toggle('visible', window.scrollY>800));
+
+function copyWifi(btn){
+  const pw = document.getElementById('wifi-pw').textContent;
+  const setCopied = ()=>{
+    btn.textContent = (translations[currentLang] && translations[currentLang].copied) || '✓ Copiato';
+    btn.classList.add('copied');
+    setTimeout(()=>{
+      btn.textContent = (translations[currentLang] && translations[currentLang].copy) || 'Copia';
+      btn.classList.remove('copied');
+    }, 2000);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(pw).then(setCopied).catch(fallback);
+  } else { fallback(); }
+  function fallback(){
+    const ta = document.createElement('textarea');
+    ta.value = pw; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); setCopied();
+  }
+}
+
+function toggleAcc(header){
+  const item = header.parentElement;
+  const body = item.querySelector('.accordion-body');
+  const inner = body.querySelector('.accordion-body-inner');
+  if(item.classList.contains('open')){
+    body.style.maxHeight = '0';
+    item.classList.remove('open');
+  } else {
+    document.querySelectorAll('.accordion-item.open').forEach(o=>{
+      o.querySelector('.accordion-body').style.maxHeight = '0';
+      o.classList.remove('open');
+    });
+    body.style.maxHeight = inner.scrollHeight + 'px';
+    item.classList.add('open');
+  }
+}
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  });
+}, {threshold:0.1, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.observe-fade').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
